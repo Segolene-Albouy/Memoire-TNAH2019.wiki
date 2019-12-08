@@ -1,4 +1,4 @@
-# Ajax requests to Elasticsearch
+# HTTP requests to Elasticsearch
 ## Cross origin requests
 
 If you are performing ajax calls on your `localhost`, you must allow elasticsearch to manage cross origin requests : in order to do that, the config file (to access when you are in the `etc` directory, run the command `sudo vim elasticsearch/elasticsearch.yml`) must contain the settings below (more on settings [here](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-http.html)) :
