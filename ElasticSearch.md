@@ -277,12 +277,32 @@ GET work/_search
 ```
 
 ## Combining multiple clauses
-Every filter you want to combine to build a query can be add with this kind of structure :
+Every filter you want to combine to build a query can be add with this kind of structure:
+
+> Filter 1 and filter 2 must be true at the same time (`AND`)
 ```json
 {
   "query": {
     "bool": {
       "must": [
+        {
+          // filter 1
+        },
+        {
+          // filter 2
+        }
+      ]
+    }
+  }
+}
+```
+
+> One of the two filters must be true (`OR`)
+```json
+{
+  "query": {
+    "bool": {
+      "should": [
         {
           // filter 1
         },
@@ -316,8 +336,19 @@ GET original_text/_search
           }
         },
         {
-          "match": {
-            "primary_source.prim_type": "ep"
+          "bool": {
+            "should": [
+              {
+                "match": {
+                  "historian.id": "6"
+                }
+              },
+              {
+                "match": {
+                  "secondary_source.historians.id": "6"
+                }
+              }
+            ]
           }
         }
       ]
